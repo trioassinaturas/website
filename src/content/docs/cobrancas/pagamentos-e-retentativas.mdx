@@ -2,7 +2,7 @@
 title: Pagamentos e retentativas
 description: Os métodos de pagamento aceitos, o que acontece quando o cartão recusa, quantas tentativas a plataforma faz e quando uma assinatura é cancelada por falha de pagamento.
 order: 30
-updatedDate: 2026-10-27
+updatedDate: 2026-12-30
 navTitle: Pagamentos e retentativas
 keywords:
   - cobrança
@@ -19,19 +19,22 @@ Falha de pagamento não é exceção em assinatura: é rotina. Cartão vence, li
 estoura, banco bloqueia. Esta página é sobre o que a plataforma faz sozinha nesses
 casos, e onde você entra.
 
-## Provedor e métodos de pagamento
+## Provedores e métodos de pagamento
 
-Cada clube usa **um** provedor de pagamento, definido junto com a equipe Trio na
-integração. O que cada um aceita:
+O seu clube pode usar um ou mais provedores de pagamento ao mesmo tempo, cada um
+cuidando de uma forma de pagamento. O que cada um aceita:
 
-| Provedor   | Métodos aceitos         |
-| ---------- | ----------------------- |
-| **Stripe** | cartão de crédito       |
-| **Asaas**  | cartão de crédito e PIX |
+| Provedor   | Métodos aceitos             |
+| ---------- | --------------------------- |
+| **Stripe** | cartão de crédito           |
+| **Asaas**  | Pix avulso e Pix Automático |
 
-O bloco **Configuração de Pagamento**, em Configurações da Empresa, mostra qual
-provedor está conectado e quais métodos estão habilitados. Ele é somente leitura:
-trocar de provedor ou habilitar um método passa pelo suporte.
+Assim dá para receber cartão pela Stripe e Pix Automático pelo Asaas no mesmo
+checkout. A tela **Configurações → Pagamentos** mostra qual provedor atende cada
+forma de pagamento. Ela é somente leitura: conectar um provedor ou trocar o de uma
+forma de pagamento passa pelo suporte.
+
+![Tela Pagamentos com o provedor de cada forma de pagamento e os provedores conectados](../../../assets/docs/cobrancas/pagamentos-e-retentativas/pagamentos.png)
 
 ## Cobranças e tentativas
 
@@ -158,10 +161,27 @@ aparece:
 <Callout type="info" title="Não existe botão de retentar no painel">
   A retentativa é uma ação do assinante, não sua. Na ficha da cobrança o painel
   mostra quantas **tentativas automáticas restantes** existem e marca com um
-  selo as tentativas que o cliente disparou, mas não há como forçar uma cobrança
-  pelo painel. Quando precisar disso, o caminho é pedir para a pessoa fazer, ou
-  usar o [acesso como assinante](/docs/operacao/clientes-e-leads).
+  selo as tentativas que o cliente disparou, mas não há como repetir a cobrança
+  no cartão pelo painel. O que você pode fazer é gerar um **Pix de
+  recuperação**, descrito a seguir.
 </Callout>
+
+## Pix de recuperação
+
+O Pix de recuperação é um código avulso que você gera para o assinante pagar uma
+cobrança que falhou, mesmo que a assinatura dele seja no cartão. O botão **Gerar
+Pix** fica na ficha da cobrança, para Administrador e Proprietário, e exige um
+provedor de Pix conectado.
+
+![Cobrança com falha e o bloco Pix de recuperação com o botão Gerar Pix](../../../assets/docs/cobrancas/pagamentos-e-retentativas/pix-de-recuperacao.png)
+
+O código vale **24 horas**. O assinante recebe por email, e a ficha mostra o QR
+Code, o link de pagamento e o Pix copia e cola, para você mandar por onde
+preferir. Enquanto ele está de pé, as tentativas automáticas ficam pausadas. Se
+expirar sem pagamento, elas continuam, e o Pix não conta como uma das cinco.
+
+O botão não aparece quando a assinatura está pausada ou cancelada, nem quando já
+existe um pagamento em andamento.
 
 ## Cobranças em PIX
 
@@ -182,7 +202,7 @@ Em clubes que usam PIX, o funcionamento muda conforme o ciclo:
 
 </Steps>
 
-O QR code de cada cobrança vale **30 minutos**. Passado esse prazo sem pagamento,
+O QR code de uma cobrança de assinatura vale **30 minutos**. Passado esse prazo sem pagamento,
 a plataforma trata a cobrança como falha e o assinante recebe o aviso de
 tentativas esgotadas, mesmo que a escada de cinco tentativas não tenha sido
 percorrida.
@@ -225,6 +245,7 @@ checkout, que ainda não são cobranças de assinatura, veja
 
 ## Trocar o cartão
 
-O assinante troca o cartão na área dele, por um portal do próprio provedor de
-pagamento. A sua equipe (e a nossa) não tem (e não deve ter) acesso aos dados
+O assinante troca o cartão na área dele, em **Atualizar cartão**. O cartão novo
+vale para as próximas cobranças daquela assinatura, e os dados são digitados num
+campo do próprio provedor de pagamento. A sua equipe (e a nossa) não tem (e não deve ter) acesso aos dados
 do cartão em nenhum momento.

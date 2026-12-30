@@ -19,6 +19,16 @@ export function formWith(page, fieldName) {
     .first()
 }
 
+/** Picks the first club in the checkout, so the plan step opens. */
+export async function chooseFirstClub(page) {
+  await page.locator(".checkout-club-card").first().click()
+  await page.locator('[data-action="checkout#confirmClub"]').click()
+  await page
+    .locator('[data-section="plan"] .checkout-price-card')
+    .first()
+    .waitFor({ state: "visible" })
+}
+
 /** The first table on the page, header included. */
 export function table(page) {
   return page.locator("table").first()

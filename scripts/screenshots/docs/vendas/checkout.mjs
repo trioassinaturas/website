@@ -1,3 +1,5 @@
+import { chooseFirstClub } from "../../helpers.mjs"
+
 // Images for /docs/vendas/checkout.
 
 export default [
@@ -9,6 +11,7 @@ export default [
     path: "/",
     auth: false,
     async prepare(page) {
+      await chooseFirstClub(page)
       await page.getByText("Recomendado").first().click()
       await page.waitForLoadState("networkidle")
     },
@@ -20,5 +23,6 @@ export default [
     path: "/",
     auth: false,
     viewport: { width: 390, height: 844 },
+    prepare: chooseFirstClub,
   },
 ]

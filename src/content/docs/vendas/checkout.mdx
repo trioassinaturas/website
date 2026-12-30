@@ -2,7 +2,7 @@
 title: Checkout
 description: As etapas do checkout, o cálculo de frete por CEP, cupons e o que acontece quando um cliente antigo volta.
 order: 10
-updatedDate: 2026-11-07
+updatedDate: 2026-12-30
 navTitle: Checkout
 keywords:
   - checkout
@@ -20,13 +20,14 @@ sempre visível ao lado.
 
 ## As quatro etapas
 
-O comprador passa por quatro telas, na mesma ordem, da escolha do plano até o
-pagamento:
+O comprador passa por quatro etapas, na mesma ordem, da escolha do plano até o
+pagamento. Se a sua conta tem mais de um clube, uma etapa vem antes delas:
+**Escolha seu clube**, e a etapa de plano mostra só os planos do clube escolhido.
 
 <Steps>
 
 1. **Escolha seu plano.** Cada plano é um cartão que o comprador marca, com a
-   duração (Plano Mensal, Semestral ou Anual), a frequência de cobrança, o selo
+   duração, a frequência de cobrança, quantas entregas ele traz, o selo
    "Recomendado" quando houver, e se é Compra Única ou renovação automática.
 
 2. **Suas informações.** Nome, email, telefone e CPF.
@@ -145,6 +146,13 @@ leads](/docs/operacao/clientes-e-leads).
   Como não há senha no checkout, quem assina pela primeira vez recebe o email de
   boas-vindas com o link para criar a dela e entrar na área do assinante.
 </Callout>
+
+## Quando ainda não há o que vender
+
+O checkout mostra a página **Assinaturas em breve** enquanto a conta não tem um
+plano visível ou uma forma de pagamento conectada. Ela traz um botão para voltar
+ao site e o contato da empresa, no lugar de um formulário que não daria para
+concluir.
 
 ## Links com dados preenchidos
 

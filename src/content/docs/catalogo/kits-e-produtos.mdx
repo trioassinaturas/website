@@ -2,7 +2,7 @@
 title: Kits e produtos
 description: Como montar a caixa de cada período, as regras de data dos kits e o cadastro de produtos.
 order: 20
-updatedDate: 2026-11-07
+updatedDate: 2026-12-30
 navTitle: Kits e produtos
 keywords:
   - kit
@@ -41,11 +41,12 @@ ser o próximo período.
 
 <Steps>
 
-1. Em **Kits**, crie um novo kit.
+1. Em **Kits**, crie um novo kit. Se a conta tem mais de um clube, há um botão
+   para cada um.
 
 2. A plataforma calcula as datas sozinha: o início é o dia seguinte ao fim do
-   último kit (ou hoje, se for o primeiro), e o fim vem da duração do período do
-   clube. O nome sai como "Kit (nome do clube) - (data)", e a foto é copiada do
+   último kit (ou hoje, se for o primeiro), e o fim vem da **Duração dos kits**
+   do clube, que é de um mês quando está em branco. O nome sai como "Kit (nome do clube) - (data)", e a foto é copiada do
    clube.
 
 3. Depois de criado, edite o kit para dar o nome de verdade, trocar a foto e
@@ -55,14 +56,10 @@ ser o próximo período.
 
 ## As regras de data
 
-Os kits do clube formam uma linha do tempo contínua, sem buracos nem
-sobreposição. Duas validações garantem isso:
-
-- **A data final tem que fechar o período exato.** Se o clube entrega
-  mensalmente, um kit que começa em 1º de março precisa terminar em 31 de março.
-  Nem antes, nem depois.
-- **Dois kits não podem se sobrepor.** Se as datas colidirem, a
-  plataforma recusa e diz com qual kit houve o conflito.
+As datas do kit decidem em quais pedidos ele entra: cada pedido leva o kit que
+está em vigor na data prevista dele. Você pode ajustar o início e o fim como
+quiser, com uma regra: **dois kits do mesmo clube não podem se sobrepor**. Se as
+datas colidirem, a plataforma recusa e diz com qual kit houve o conflito.
 
 ![Edição de um kit com nome, datas de início e término, os produtos escolhidos, o produto em destaque e a foto](../../../assets/docs/catalogo/kits-e-produtos/editar-kit.png)
 

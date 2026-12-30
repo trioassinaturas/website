@@ -2,7 +2,7 @@
 title: Equipe e acessos
 description: Como convidar pessoas para o painel, o que cada função permite, como trocar a função de alguém e como revogar um acesso.
 order: 40
-updatedDate: 2026-10-31
+updatedDate: 2026-12-30
 navTitle: Equipe e acessos
 keywords:
   - usuários
@@ -47,16 +47,17 @@ Cada pessoa do painel tem uma função, e é ela que define o que aparece no men
 O Membro toca no dia a dia da operação. O que muda o catálogo, o dinheiro ou a
 configuração do clube é de Administrador e Proprietário:
 
-| Tela ou ação                                                                                                         | Membro | Administrador e Proprietário |
-| -------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------- |
-| Abrir dashboard, pedidos, assinaturas, cobranças, clientes, leads, cupons, formulários, produtos, kits e planos      | sim    | sim                          |
-| Enviar e entregar pedidos, inclusive em lote, editar o código de rastreio e importar rastreios por planilha          | sim    | sim                          |
-| Cancelar pedidos                                                                                                     | não    | sim                          |
-| Criar e editar produtos, kits, planos, cupons, estratégias de cobrança e arquivos estáticos                          | não    | sim                          |
-| Pausar, estender, retomar, cancelar, reativar e editar assinaturas                                                   | não    | sim                          |
-| Reembolsar uma cobrança                                                                                              | não    | sim                          |
-| Reenviar um evento de webhook                                                                                        | não    | sim                          |
-| Configurações da Empresa, Domínio de Email, Tema do Website, Tabelas de Frete, Programa de Indicação, DNS e Usuários | não    | sim                          |
+| Tela ou ação                                                                                                                                            | Membro | Administrador e Proprietário |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------- |
+| Abrir dashboard, pedidos, assinaturas, cobranças, clientes, leads, cupons, formulários, produtos, kits e planos                                         | sim    | sim                          |
+| Enviar e entregar pedidos, inclusive em lote, editar o código de rastreio e importar rastreios por planilha                                             | sim    | sim                          |
+| Cancelar pedidos                                                                                                                                        | não    | sim                          |
+| Criar e editar produtos, kits, planos, cupons, estratégias de cobrança e arquivos estáticos                                                             | não    | sim                          |
+| Pausar, estender, retomar, cancelar, reativar e editar assinaturas                                                                                      | não    | sim                          |
+| Reembolsar uma cobrança, cobrar uma renovação antes do vencimento e gerar um Pix de recuperação                                                         | não    | sim                          |
+| Trocar o email de um cliente e enviar a redefinição de senha dele                                                                                       | não    | sim                          |
+| Reenviar um evento de webhook                                                                                                                           | não    | sim                          |
+| Configurações da Empresa, Domínio de Email, Tema do Website, Tabelas de Frete, Programa de Indicação, Pagamentos, Integrações, Webhooks, DNS e Usuários | não    | sim                          |
 
 <Callout type="info" title="O Membro não vê as telas de configuração">
   Os itens restritos não aparecem no menu de quem é Membro. Se alguém chegar
@@ -104,16 +105,10 @@ A conta do **Proprietário** é a exceção em tudo isso: ela não pode ser edit
 nem desativada por essa tela. Para transferir a titularidade da conta, fale com o
 suporte.
 
-<Callout type="info" title="Proprietário só na criação">
-  A função Proprietário aparece na lista ao **criar** um usuário, mas não na
-  edição: depois de criada, uma conta só pode ir e voltar entre Membro e
-  Administrador, e a própria tela avisa que a função “deve ser Membro ou
-  Administrador”.
-
-Na prática isso quer dizer que a plataforma não impede criar um segundo
-proprietário, e que, uma vez criado, ele não pode ser rebaixado nem desativado
-pelo painel. Trate a criação de um proprietário como algo a combinar com o
-suporte, não como uma escolha de rotina.
+<Callout type="info" title="Um proprietário novo, só com o suporte">
+  A função Proprietário não aparece ao criar nem ao editar um usuário: pelo painel
+  você escolhe entre Membro e Administrador. Se a empresa precisa de outro
+  proprietário, fale com o suporte.
 
 </Callout>
 
@@ -139,4 +134,5 @@ A senha precisa ter no mínimo 8 caracteres. Quem esquecer usa o
 
 A senha de um assinante não se redefine por aqui, e sim na ficha dele: a ação
 **Enviar redefinição de senha** dispara o email para o cliente. Veja
-[Clientes e leads](/docs/operacao/clientes-e-leads).
+[Clientes e leads](/docs/operacao/clientes-e-leads). Só Administrador e
+Proprietário podem enviá-la.

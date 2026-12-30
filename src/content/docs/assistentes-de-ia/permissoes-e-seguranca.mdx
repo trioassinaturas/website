@@ -2,7 +2,7 @@
 title: Permissões e segurança
 description: O que um assistente conectado pode e não pode fazer, como as permissões são concedidas e como revogar um acesso.
 order: 40
-updatedDate: 2026-10-27
+updatedDate: 2026-12-30
 keywords:
   - permissões
   - segurança
@@ -25,19 +25,48 @@ assistente. Em seguida, a tela de autorização mostra:
 - **De quais dados**: o seu email e o nome da sua empresa, para não haver
   dúvida sobre qual conta está sendo conectada.
 - **O que ele poderá fazer**: uma lista de permissões, cada uma com botões de
-  **Leitura** e **Escrita** que você liga e desliga antes de autorizar.
+  **Leitura** e **Escrita** que você liga e desliga antes de autorizar. As de
+  escrita começam desligadas.
 
 Um assistente autorizado só para leitura consulta os dados, mas não muda nada.
+Para liberar uma permissão que ficou de fora, conecte o assistente de novo.
+
+## O que pede a sua confirmação
+
+O assistente faz na hora as mudanças simples que você pedir, como trocar o nome
+de um produto, enviar pedidos ou pausar uma assinatura. O que envolve dinheiro,
+cancelamento ou acesso ao painel espera a sua confirmação:
+
+| Onde você confirma          | Ações                                                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **No próprio assistente**   | cancelar pedidos ou assinaturas, mudar descontos, recompensas de indicação, datas e regras de cobrança, e a tabela de frete de um clube |
+| **Em uma página do painel** | reembolsar, cobrar agora, enviar um Pix de recuperação, e mudar a função, o email ou a situação de um usuário                           |
+
+A página do painel mostra o que vai mudar, com os botões **Confirmar** e
+**Recusar**. Só a pessoa que conectou o assistente pode confirmar, o pedido vale
+por 10 minutos e cada confirmação serve para uma única ação. Um assistente que
+não consegue mostrar a confirmação na conversa também manda você para essa
+página.
+
+## O registro do que foi feito
+
+Tudo o que um assistente altera, ou pede para alterar, fica em **Configurações →
+Ações dos assistentes**: a ação, quem pediu, por qual assistente e se foi
+executada, recusada ou expirou. Administradores e o Proprietário veem as ações de
+toda a equipe, e cada Membro vê as próprias.
+
+![Lista de ações dos assistentes com a ação, o assistente, o usuário e o status de cada uma](../../../assets/docs/assistentes-de-ia/permissoes-e-seguranca/acoes-dos-assistentes.png)
 
 ## O que nunca é permitido
 
 Independentemente das permissões concedidas, assistentes conectados **não**:
 
-- criam nem excluem registros, apenas consultam e atualizam campos permitidos;
+- criam nem excluem cadastros, como produtos, cupons ou clientes;
 - enviam ou baixam arquivos e fotos;
 - veem dados de cartão ou credenciais de pagamento;
-- executam ações operacionais como reembolsar, cancelar assinatura,
-  reenviar um webhook ou conectar e desconectar integrações. Essas ações
+- fazem mais do que a sua função permite: o assistente de um Membro não
+  reembolsa nem cancela uma assinatura;
+- conectam ou desconectam integrações, nem reenviam webhooks. Essas ações
   continuam exclusivas do painel.
 
 ## Cada pessoa autoriza o próprio acesso

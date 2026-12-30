@@ -2,7 +2,7 @@
 title: Clubes e planos
 description: Como o clube e seus planos se relacionam, o que significam duração, frequência de cobrança e renovação automática.
 order: 10
-updatedDate: 2026-10-27
+updatedDate: 2026-12-30
 navTitle: Clubes e planos
 keywords:
   - clube
@@ -14,26 +14,34 @@ keywords:
   - compra única
 ---
 
-O **clube** é a linha de assinatura que você vende, e cada conta tem um clube.
-Dentro dele ficam os **planos**, que são as formas de assinar: cada plano tem um
+O **clube** é uma linha de assinatura que você vende, e uma conta pode ter um ou
+vários clubes. Dentro de cada um ficam os **planos**, que são as formas de assinar: cada plano tem um
 preço, uma duração e uma frequência de cobrança.
 
-A tela fica em **Catálogo → Clube**, e o botão **Ver Kits** leva aos kits do
-clube. Veja [Kits e produtos](/docs/catalogo/kits-e-produtos).
+Os clubes ficam em **Catálogo → Clubes**. Com um clube só, a tela abre direto
+nele; com mais de um, ela mostra a lista. Cada clube tem os próprios planos e o
+próprio kit do mês, e um clube novo é criado pelo suporte, junto com você. O botão
+**Visualizar Kits** leva aos kits do clube. Veja [Kits e produtos](/docs/catalogo/kits-e-produtos).
+
+![Lista de clubes com os planos visíveis, o kit atual e o número de kits de cada um](../../../assets/docs/catalogo/clubes-e-planos/clubes.png)
 
 ## Configurando o clube
 
 O que você edita no clube em si:
 
-- **Nome** e **foto**, usados na loja e no checkout.
+- **Foto**, usada na loja e no checkout. O nome do clube só muda pelo suporte.
 - **Tabela de frete**, que define quanto custa entregar em cada faixa de CEP.
   Sem ela o checkout não sabe cobrar entrega. Veja
   [Tabelas de frete](/docs/operacao/tabelas-de-frete).
 - **Estratégia de cobrança padrão**, que decide em que dia do mês as cobranças
   caem para as novas assinaturas deste clube. Veja
   [Estratégias de cobrança](/docs/cobrancas/estrategias-de-cobranca).
+- **Duração dos kits (dias)**, que define o período de cada kit criado pela
+  plataforma. Em branco, cada kit cobre um mês; use 7 para kits semanais.
+- **Dia da semana das entregas**, que ajusta a data prevista de cada pedido para
+  o dia em que você costuma despachar.
 
-![Página do clube com a tabela de frete, a estratégia de cobrança padrão e os três planos com preço](../../../assets/docs/catalogo/clubes-e-planos/clube.png)
+![Página do clube com a tabela de frete, a estratégia de cobrança padrão e os planos com preço, um deles com quatro entregas por mês](../../../assets/docs/catalogo/clubes-e-planos/clube.png)
 
 ## Duração e frequência são coisas diferentes
 
@@ -41,10 +49,10 @@ Esta é a distinção que mais confunde, e vale entender bem porque ela define
 quanto o cliente paga por vez.
 
 **Duração da assinatura** é por quanto tempo a pessoa se compromete: Plano
-Mensal, Plano Semestral ou Plano Anual.
+Mensal, Trimestral, Semestral ou Anual.
 
 **Frequência de cobrança** é de quanto em quanto tempo você cobra: Cobrança
-Mensal, Semestral ou Anual.
+Mensal, Trimestral, Semestral ou Anual.
 
 Combinando as duas, você monta ofertas bem diferentes:
 
@@ -61,8 +69,17 @@ Combinando as duas, você monta ofertas bem diferentes:
   valor do mês. Num plano anual cobrado uma vez, é o valor do ano inteiro.
 </Callout>
 
-Quando a duração é maior que a frequência, uma assinatura gera várias entregas
-por cobrança: cobrança semestral rende 6 entregas, cobrança anual rende 12.
+## Várias entregas por cobrança
+
+Cada plano define quantas entregas uma cobrança paga. O comum é uma por mês, então
+uma cobrança semestral rende 6 entregas e uma anual rende 12. Mas um plano também
+pode entregar mais vezes no mesmo mês: um **Quinzenal** com duas entregas por
+cobrança mensal, ou um **Semanal** com quatro.
+
+Quando a cobrança é paga, os pedidos do período são criados de uma vez, com as
+datas distribuídas ao longo dele e ajustadas para o **Dia da semana das
+entregas** do clube. Cada pedido leva o kit que estiver em vigor na data dele, e
+o frete é cobrado por entrega.
 
 ## Renovação automática ou compra única
 

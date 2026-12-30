@@ -1,0 +1,106 @@
+---
+title: Webhooks
+description: Como avisar outros sistemas, como um ERP ou uma ferramenta de automação, quando uma assinatura, uma cobrança ou um pedido muda no seu clube.
+order: 50
+updatedDate: 2026-12-30
+navTitle: Webhooks
+keywords:
+  - webhook
+  - ERP
+  - automação
+  - integração
+  - eventos
+  - Zapier
+  - Make
+  - n8n
+---
+
+Um webhook avisa outro sistema assim que algo acontece no seu clube: uma
+assinatura nova, uma cobrança paga, um pedido enviado. Você informa um endereço,
+escolhe os eventos, e a Trio manda uma mensagem para lá a cada um deles. A tela
+fica em **Configurações → Webhooks**, e só Administrador e Proprietário têm
+acesso.
+
+Serve para lançar vendas no ERP, alimentar uma planilha ou começar uma automação
+em ferramentas que recebem webhooks. Quem prepara o outro lado costuma ser a
+pessoa técnica da sua equipe ou o suporte do sistema que vai receber.
+
+## Criando um webhook
+
+O endereço de destino vem do sistema que vai receber os avisos. Com ele em mãos:
+
+<Steps>
+
+1. Em **Configurações → Webhooks**, crie um novo webhook.
+
+2. Cole o endereço em **URL**. Ele precisa começar com `https` e ser público.
+
+3. Dê uma **Descrição**, para reconhecer o webhook na lista, e marque os
+   **Eventos** que esse sistema deve receber.
+
+4. Salve e copie o **Segredo de assinatura** para o sistema de destino.
+
+5. Clique em **Enviar teste** e confira o resultado em **Entregas recentes**.
+
+</Steps>
+
+![Página de um webhook com as entregas recentes, os eventos escolhidos e o segredo de assinatura](../../../assets/docs/recursos/webhooks/webhook.png)
+
+## Os eventos
+
+São 13 eventos, divididos em três assuntos:
+
+| Assunto         | Eventos                                                                           |
+| --------------- | --------------------------------------------------------------------------------- |
+| **Assinaturas** | criada, pausada, retomada, cancelada, em risco e cancelada por falta de pagamento |
+| **Cobranças**   | paga, com falha e reembolsada                                                     |
+| **Pedidos**     | criado, enviado, entregue e cancelado                                             |
+
+**Assinatura em risco** avisa que falhas de pagamento seguidas deixaram a
+assinatura perto do cancelamento automático. É um bom gatilho para alguém da
+equipe entrar em contato.
+
+<Callout type="warning" title="Os avisos levam dados dos seus clientes">
+  Cada mensagem traz o registro completo da assinatura, da cobrança ou do
+  pedido. Cadastre só endereços de sistemas em que você confia.
+</Callout>
+
+## O segredo de assinatura
+
+O segredo de assinatura permite que o sistema de destino confirme que a mensagem
+veio mesmo da Trio. O formato segue o padrão aberto
+[Standard Webhooks](https://www.standardwebhooks.com), que já tem bibliotecas
+prontas para várias linguagens.
+
+Se o segredo vazar, clique em **Gerar novo segredo**. O anterior continua válido
+por 24 horas, tempo para você trocar no outro sistema sem perder nenhum aviso.
+
+## Quando o destino não responde
+
+Uma entrega que falha é tentada de novo até cinco vezes, ao longo de cerca de
+onze horas. O sistema de destino precisa responder com sucesso em até 10
+segundos, e um endereço que redireciona para outro conta como falha.
+
+As entregas ficam guardadas por 30 dias. Ao abrir uma delas você vê o conteúdo
+enviado, a resposta e o erro, e o botão **Reenviar** manda o mesmo aviso outra
+vez.
+
+<Callout type="info" title="O webhook se desliga depois de 20 falhas seguidas">
+  Depois de 20 eventos seguidos sem sucesso, a Trio desativa o webhook e mostra
+  um aviso na página dele. Corrija o destino e ative de novo em **Editar**.
+</Callout>
+
+## Webhooks criados por assistentes
+
+Um assistente de IA pode acompanhar eventos do clube quando você autoriza. Nesse
+caso ele aparece na mesma lista, com a origem **Assistente de IA**, e recebe só
+códigos, situação, datas, valores e o código de rastreio, sem nome nem contato de
+ninguém. Ele para de receber quando o acesso do assistente é revogado, e você
+pode excluí-lo quando quiser. Veja
+[Permissões e segurança](/docs/assistentes-de-ia/permissoes-e-seguranca).
+
+## A diferença para Webhooks recebidos
+
+**Webhooks recebidos** é outra tela, com o caminho contrário: os avisos que a
+Stripe e o Asaas mandam para a Trio sobre os pagamentos do seu clube. Ela serve
+para investigar um pagamento, e não precisa de configuração.

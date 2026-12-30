@@ -2,7 +2,7 @@
 title: Pedidos e envios
 description: Como os pedidos nascem, os estados por que passam, as ações em lote, o código de rastreio e a importação de rastreios por planilha.
 order: 10
-updatedDate: 2026-11-01
+updatedDate: 2026-12-30
 navTitle: Pedidos e envios
 keywords:
   - pedido
@@ -24,6 +24,11 @@ porta do assinante. A tela fica em **Pedidos**.
 Você não cria pedidos à mão: eles são gerados automaticamente quando uma cobrança
 é paga, já com o kit do período, o endereço de entrega e o número da entrega
 dentro da assinatura.
+
+Uma cobrança que paga várias entregas cria todos os pedidos de uma vez. Cada um
+tem a sua data em **Previsto para**, que é quando a caixa deve sair, e o filtro
+**Atrasados** mostra os pendentes que já passaram dessa data. Veja [Várias
+entregas por cobrança](/docs/catalogo/clubes-e-planos#várias-entregas-por-cobrança).
 
 ## Os estados
 
@@ -156,6 +161,9 @@ caminho natural para passar o lote do dia para quem faz a separação e a postag
 
 Algumas colunas da exportação valem destaque para quem monta etiquetas:
 
+- **Clube** e **Plano**: o que separa as caixas de cada clube, quando a conta tem
+  mais de um.
+- **Previsto para**: a data em que a caixa deve sair.
 - **Cardinalidade**: qual entrega aquele pedido é dentro da assinatura (1 é a
   primeira). Ajuda a identificar quem está recebendo a primeira caixa e merece um
   mimo de boas-vindas.
@@ -171,5 +179,5 @@ Desconto** de cada pedido, com a mesma divisão da ficha, o que permite fechar o
 faturamento por pedido numa planilha.
 
 O frete de cada pedido vem da
-[tabela de frete](/docs/operacao/tabelas-de-frete) do clube, e é cobrado em cada
-cobrança, registrado separadamente do valor da assinatura.
+[tabela de frete](/docs/operacao/tabelas-de-frete) do clube, e é cobrado por
+entrega, registrado separadamente do valor da assinatura.
